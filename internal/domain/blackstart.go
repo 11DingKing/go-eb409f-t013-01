@@ -130,10 +130,11 @@ func (p *BlackStartPlan) FormIsland() error {
 	}
 	p.GridMode = GridModeOffGrid
 	for id, l := range p.Loads {
-		if l.Level == LoadLevelTertiary {
-			l.Status = LoadShed
-			p.Loads[id] = l
+		if l.Level == LoadLevelCritical {
+			continue
 		}
+		l.Status = LoadShed
+		p.Loads[id] = l
 	}
 	p.State = PlanIslanded
 	return nil
