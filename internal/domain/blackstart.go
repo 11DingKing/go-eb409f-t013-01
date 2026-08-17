@@ -129,8 +129,10 @@ func (p *BlackStartPlan) FormIsland() error {
 		return fmt.Errorf("%w: cannot form island from %s", ErrInvalidTransition, p.State)
 	}
 	p.GridMode = GridModeOffGrid
+	// Only protected (hospital, water) loads stay energised while the island is
+	// being established; every other level is shed.
 	for id, l := range p.Loads {
-		if l.Level == LoadLevelTertiary {
+		if l.Level != LoadLevelCritical {
 			l.Status = LoadShed
 			p.Loads[id] = l
 		}
